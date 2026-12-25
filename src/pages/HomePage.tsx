@@ -35,8 +35,8 @@ export default function HomePage() {
             text: "Get Free Quote",
             href: "#contact"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg?_wi=2"
-          imageAlt="empty industrial parking garage"
+          imageSrc=""
+          imageAlt=""
           introDelay={1.7}
           showOverlay={false}
         />
