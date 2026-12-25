@@ -269,7 +269,7 @@ export default function HomePage() {
             labels={{
               name: "Full Name",
               company: "Space Type (Garage/Home)",
-              email: "Email Address",
+              email: "phone number",
               message: "Project Details & Sq Footage"
             }}
             prefillMessage={quotePrefill.text}
