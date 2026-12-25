@@ -69,7 +69,7 @@ export const SAMPLE_SPACES: SampleSpace[] = [
   {
     id: "garage",
     label: "Home Garage",
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg?_wi=1",
     imageAlt: "empty standard residential house garage interior with bare concrete floor",
     quad: [
       { x: 0, y: 0.6 },
@@ -81,7 +81,7 @@ export const SAMPLE_SPACES: SampleSpace[] = [
   {
     id: "underground",
     label: "Commercial Floor",
-    imageSrc: "https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg?_wi=1",
     imageAlt: "Large indoor commercial parking structure floor ready for epoxy coating preview",
     quad: [
       { x: 0, y: 0.56 },
@@ -93,7 +93,7 @@ export const SAMPLE_SPACES: SampleSpace[] = [
   {
     id: "lot",
     label: "Open Bay",
-    imageSrc: "https://img.b2bpic.net/free-photo/spaces-parking-lot_1127-35.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/spaces-parking-lot_1127-35.jpg?_wi=1",
     imageAlt: "Open concrete floor bay ready for epoxy coating preview",
     quad: [
       { x: 0, y: 0.48 },
