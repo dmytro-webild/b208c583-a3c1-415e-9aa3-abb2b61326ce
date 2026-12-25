@@ -141,36 +141,36 @@ export default function HomePage() {
               name: "Mark D.",
               role: "Homeowner",
               quote: "The new garage floor looks professional and is incredibly durable.",
-              imageSrc: "photo://close up portrait of smiling middle aged man face headshot",
-              imageAlt: "Close-up portrait of a smiling man"
+              imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg",
+              imageAlt: "Corporate portrait of two business experts with papers outdoors papers outside office."
             },
             {
               name: "Sarah P.",
               role: "Homeowner",
               quote: "Stunning results in our kitchen, easy to clean and stylish.",
-              imageSrc: "photo://close up portrait of smiling brunette woman face headshot",
-              imageAlt: "Close-up portrait of a smiling woman"
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg",
+              imageAlt: "Confident happy, enthusiastic woman pointing up"
             },
             {
               name: "Jason T.",
               role: "Business Owner",
               quote: "Elite Epoxy transformed our shop floor. Highly recommended.",
-              imageSrc: "photo://close up portrait of smiling bearded man face headshot",
-              imageAlt: "Close-up portrait of a smiling bearded man"
+              imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg",
+              imageAlt: "Cheerful bearded young man eating breakfast at home"
             },
             {
               name: "Emily R.",
               role: "Homeowner",
               quote: "Fast, friendly, and exceptional finish quality.",
-              imageSrc: "photo://close up portrait of smiling asian woman face headshot",
-              imageAlt: "Close-up portrait of a smiling Asian woman"
+              imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg",
+              imageAlt: "Attractive brunette"
             },
             {
               name: "David L.",
               role: "Contractor",
               quote: "They are the go-to team for any custom epoxy project.",
-              imageSrc: "photo://close up portrait of smiling man contractor face headshot",
-              imageAlt: "Close-up portrait of a smiling man"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg",
+              imageAlt: "young businessman happy expression"
             }
           ]}
         />
