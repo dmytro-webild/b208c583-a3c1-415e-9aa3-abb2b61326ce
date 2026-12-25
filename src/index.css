@@ -360,26 +360,28 @@
   }
 }
 
-[data-tone="deep"] {
-  --background: var(--deep);
-  --foreground: var(--deep-foreground);
-  --card: var(--tint-1);
-  --card-foreground: var(--deep-foreground);
-  --primary: var(--deep-foreground);
-  --primary-foreground: var(--deep);
-  --secondary: #251a2d;
-  --secondary-foreground: var(--deep-foreground);
-  --muted: #251a2d;
-  --muted-foreground: #b8a8c2;
-  --border: #36283f;
-  --input: #4b3a56;
-  --ring: var(--deep-foreground);
-  background-color: var(--background);
-  color: var(--foreground);
-}
+@layer components {
+  [data-tone="deep"] {
+    --background: var(--deep);
+    --foreground: var(--deep-foreground);
+    --card: var(--tint-1);
+    --card-foreground: var(--deep-foreground);
+    --primary: var(--deep-foreground);
+    --primary-foreground: var(--deep);
+    --secondary: #251a2d;
+    --secondary-foreground: var(--deep-foreground);
+    --muted: #251a2d;
+    --muted-foreground: #b8a8c2;
+    --border: #36283f;
+    --input: #4b3a56;
+    --ring: var(--deep-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
 
-[data-section][data-tone="deep"] > * {
-  background-color: var(--background);
+  [data-section][data-tone="deep"] > * {
+    background-color: var(--background);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
