@@ -240,8 +240,8 @@ export default function HomePage() {
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-deep"
         >
           <Media
-            src="photo://dark metallic epoxy garage floor glossy marbled finish"
-            alt="Metallic custom epoxy garage floor with glossy marbled finish"
+            src="https://img.b2bpic.net/free-photo/black-marble-texture-background_24837-650.jpg"
+            alt="Black marble texture for background"
             loading="eager"
             decoding="async"
             className="size-full object-cover opacity-55"
@@ -258,8 +258,8 @@ export default function HomePage() {
               text: "Get Free Quote",
               href: "#contact"
             }}
-            imageSrc="photo://custom metallic epoxy garage floor glossy finish"
-            imageAlt="Custom metallic epoxy garage floor with glossy marbled finish"
+            imageSrc="https://img.b2bpic.net/free-photo/3d-geometric-abstract-background_1048-17495.jpg"
+            imageAlt="3D Geometric Abstract Background"
             introDelay={1.7}
           />
         </div>
