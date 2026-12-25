@@ -67,31 +67,31 @@ export default function HomePage() {
             },
             {
               title: "Modern Living Room",
-              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349198.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349198.jpg?_wi=1",
               imageAlt: "Neon robot vacuum cleaner",
               href: "#contact"
             },
             {
               title: "Retail Boutique Shop",
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-empty-seats-with-shadows_122409-20.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-empty-seats-with-shadows_122409-20.jpg?_wi=1",
               imageAlt: "High angle empty seats with shadows",
               href: "#contact"
             },
             {
               title: "Commercial Warehouse",
-              imageSrc: "https://img.b2bpic.net/free-photo/city-built-interior-reflection-sign_1127-2361.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/city-built-interior-reflection-sign_1127-2361.jpg?_wi=1",
               imageAlt: "basement playroom light reflective epoxy floor",
               href: "#contact"
             },
             {
               title: "Kitchen & Pantry",
-              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349273.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349273.jpg?_wi=1",
               imageAlt: "Neon robot vacuum cleaner",
               href: "#contact"
             },
             {
               title: "Office Lobby Finish",
-              imageSrc: "https://img.b2bpic.net/free-photo/futuristic-store-with-abstract-concept-architecture_23-2150861962.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/futuristic-store-with-abstract-concept-architecture_23-2150861962.jpg?_wi=1",
               imageAlt: "Futuristic store with abstract concept and architecture",
               href: "#contact"
             }
@@ -130,35 +130,35 @@ export default function HomePage() {
               name: "Mark D.",
               role: "Homeowner",
               quote: "The new garage floor looks professional and is incredibly durable.",
-              imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg?_wi=1",
               imageAlt: "Corporate portrait of two business experts with papers outdoors papers outside office."
             },
             {
               name: "Sarah P.",
               role: "Homeowner",
               quote: "Stunning results in our kitchen, easy to clean and stylish.",
-              imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg?_wi=1",
               imageAlt: "Confident happy, enthusiastic woman pointing up"
             },
             {
               name: "Jason T.",
               role: "Business Owner",
               quote: "Elite Epoxy transformed our shop floor. Highly recommended.",
-              imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg?_wi=1",
               imageAlt: "Cheerful bearded young man eating breakfast at home"
             },
             {
               name: "Emily R.",
               role: "Homeowner",
               quote: "Fast, friendly, and exceptional finish quality.",
-              imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg?_wi=1",
               imageAlt: "Attractive brunette"
             },
             {
               name: "David L.",
               role: "Contractor",
               quote: "They are the go-to team for any custom epoxy project.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg?_wi=1",
               imageAlt: "young businessman happy expression"
             }
           ]}
@@ -206,15 +206,15 @@ export default function HomePage() {
           successText="Thank you. We will contact you with your quote."
           images={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/male-painter-overalls-doing-his-work-car-shop_23-2149750009.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/male-painter-overalls-doing-his-work-car-shop_23-2149750009.jpg?_wi=1",
               imageAlt: "Male painter in overalls doing his work at the car shop"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349210.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349210.jpg?_wi=1",
               imageAlt: "Neon robot vacuum cleaner"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/road-cement-sign-transportation-large_1127-2357.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/road-cement-sign-transportation-large_1127-2357.jpg?_wi=1",
               imageAlt: "road cement sign transportation large"
             }
           ]}
@@ -302,31 +302,31 @@ export default function HomePage() {
               },
               {
                 title: "Modern Living Room",
-                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349198.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349198.jpg?_wi=2",
                 imageAlt: "Neon robot vacuum cleaner",
                 href: "#contact"
               },
               {
                 title: "Retail Boutique Shop",
-                imageSrc: "https://img.b2bpic.net/free-photo/high-angle-empty-seats-with-shadows_122409-20.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/high-angle-empty-seats-with-shadows_122409-20.jpg?_wi=2",
                 imageAlt: "High angle empty seats with shadows",
                 href: "#contact"
               },
               {
                 title: "Commercial Warehouse",
-                imageSrc: "https://img.b2bpic.net/free-photo/city-built-interior-reflection-sign_1127-2361.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/city-built-interior-reflection-sign_1127-2361.jpg?_wi=2",
                 imageAlt: "basement playroom light reflective epoxy floor",
                 href: "#contact"
               },
               {
                 title: "Kitchen & Pantry",
-                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349273.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349273.jpg?_wi=2",
                 imageAlt: "Neon robot vacuum cleaner",
                 href: "#contact"
               },
               {
                 title: "Office Lobby Finish",
-                imageSrc: "https://img.b2bpic.net/free-photo/futuristic-store-with-abstract-concept-architecture_23-2150861962.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/futuristic-store-with-abstract-concept-architecture_23-2150861962.jpg?_wi=2",
                 imageAlt: "Futuristic store with abstract concept and architecture",
                 href: "#contact"
               }
@@ -373,35 +373,35 @@ export default function HomePage() {
                 name: "Mark D.",
                 role: "Homeowner",
                 quote: "The new garage floor looks professional and is incredibly durable.",
-                imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg?_wi=2",
                 imageAlt: "Corporate portrait of two business experts with papers outdoors papers outside office."
               },
               {
                 name: "Sarah P.",
                 role: "Homeowner",
                 quote: "Stunning results in our kitchen, easy to clean and stylish.",
-                imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg?_wi=2",
                 imageAlt: "Confident happy, enthusiastic woman pointing up"
               },
               {
                 name: "Jason T.",
                 role: "Business Owner",
                 quote: "Elite Epoxy transformed our shop floor. Highly recommended.",
-                imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg?_wi=2",
                 imageAlt: "Cheerful bearded young man eating breakfast at home"
               },
               {
                 name: "Emily R.",
                 role: "Homeowner",
                 quote: "Fast, friendly, and exceptional finish quality.",
-                imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg?_wi=2",
                 imageAlt: "Attractive brunette"
               },
               {
                 name: "David L.",
                 role: "Contractor",
                 quote: "They are the go-to team for any custom epoxy project.",
-                imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg?_wi=2",
                 imageAlt: "young businessman happy expression"
               }
             ]}
@@ -455,15 +455,15 @@ export default function HomePage() {
             className="bg-background/65"
             images={[
               {
-                imageSrc: "https://img.b2bpic.net/free-photo/male-painter-overalls-doing-his-work-car-shop_23-2149750009.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/male-painter-overalls-doing-his-work-car-shop_23-2149750009.jpg?_wi=2",
                 imageAlt: "Male painter in overalls doing his work at the car shop"
               },
               {
-                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349210.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349210.jpg?_wi=2",
                 imageAlt: "Neon robot vacuum cleaner"
               },
               {
-                imageSrc: "https://img.b2bpic.net/free-photo/road-cement-sign-transportation-large_1127-2357.jpg",
+                imageSrc: "https://img.b2bpic.net/free-photo/road-cement-sign-transportation-large_1127-2357.jpg?_wi=2",
                 imageAlt: "road cement sign transportation large"
               }
             ]}
