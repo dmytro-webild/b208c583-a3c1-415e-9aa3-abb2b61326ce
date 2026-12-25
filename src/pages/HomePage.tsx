@@ -36,7 +36,7 @@ export default function HomePage() {
             text: "Get Free Quote",
             href: "#contact"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg?_wi=2"
           imageAlt="empty industrial parking garage"
           introDelay={1.7}
         />
@@ -50,7 +50,7 @@ export default function HomePage() {
             text: "Explore Finishes",
             href: "#gallery"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg?_wi=2"
           imageAlt="Empty garage with parking lots with concrete ceiling and flooring and pillars marked with numbers"
         />
       </div>
@@ -66,7 +66,7 @@ export default function HomePage() {
           items={[
             {
               title: "Garage Transformation",
-              imageSrc: "https://img.b2bpic.net/free-photo/spaces-parking-lot_1127-35.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/spaces-parking-lot_1127-35.jpg?_wi=2",
               imageAlt: "Spaces in a parking lot",
               href: "#contact"
             },
