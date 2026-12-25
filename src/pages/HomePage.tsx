@@ -1,6 +1,8 @@
+import { useState } from "react";
 import HeroColumnGrid from "@/components/sections/hero/HeroColumnGrid";
 import AboutIntroStatement from "@/components/sections/about/AboutIntroStatement";
 import GalleryProjectTrack from "@/components/sections/gallery/GalleryProjectTrack";
+import FloorVisualizer from "@/components/sections/visualizer/FloorVisualizer";
 import MetricsRingPanel from "@/components/sections/metrics/MetricsRingPanel";
 import TestimonialDeepCoverflow from "@/components/sections/testimonial/TestimonialDeepCoverflow";
 import FaqGlyphRows from "@/components/sections/faq/FaqGlyphRows";
@@ -8,6 +10,18 @@ import ContactColumnWindow from "@/components/sections/contact/ContactColumnWind
 import LoaderHairlineColumns from "@/components/loaders/LoaderHairlineColumns";
 
 export default function HomePage() {
+  const [quotePrefill, setQuotePrefill] = useState<{ text: string; key: number }>({
+    text: "",
+    key: 0,
+  });
+
+  const handleUseForQuote = (summary: string) => {
+    setQuotePrefill((prev) => ({
+      text: `${summary}\n\nApproximate square footage & additional notes: `,
+      key: prev.key + 1,
+    }));
+  };
+
   return (
     <>
       <LoaderHairlineColumns
@@ -88,6 +102,10 @@ export default function HomePage() {
             }
           ]}
         />
+      </div>
+
+      <div id="visualizer" data-webild-section="FloorVisualizer" data-webild-section-id="FloorVisualizer-1" data-section="visualizer" data-tone="deep">
+        <FloorVisualizer onUseForQuote={handleUseForQuote} />
       </div>
 
       <div id="metrics" data-webild-section="MetricsRingPanel" data-webild-section-id="MetricsRingPanel-1" data-section="metrics">
@@ -223,6 +241,8 @@ export default function HomePage() {
             email: "Email Address",
             message: "Project Details & Sq Footage"
           }}
+          prefillMessage={quotePrefill.text}
+          prefillKey={quotePrefill.key}
         />
       </div>
     </>

@@ -15,7 +15,7 @@ export default function Layout() {
             },
             {
               name: "Visualizer",
-              href: "#gallery"
+              href: "#visualizer"
             },
             {
               name: "Reviews",
@@ -58,6 +58,10 @@ export default function Layout() {
                 {
                   text: "Floor Gallery",
                   href: "#gallery"
+                },
+                {
+                  text: "Floor Visualizer",
+                  href: "#visualizer"
                 },
                 {
                   text: "Performance",

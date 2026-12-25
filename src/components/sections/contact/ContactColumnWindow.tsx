@@ -20,6 +20,8 @@ type ContactColumnWindowProps = {
   images?: Photo[];
   ariaLabel?: string;
   labels?: { name: string; company: string; email: string; message: string };
+  prefillMessage?: string;
+  prefillKey?: number;
   className?: string;
 };
 
@@ -43,6 +45,8 @@ const ContactColumnWindow = ({
   images = defaults,
   ariaLabel,
   labels = { name: "Name", company: "Company", email: "Email", message: "Message" },
+  prefillMessage,
+  prefillKey,
   className,
 }: ContactColumnWindowProps) => {
   const reduce = useReducedMotion();
@@ -51,9 +55,16 @@ const ContactColumnWindow = ({
   const inView = useInView(windowRef, { once: true, amount: 0.15 });
   const form = useSiteForm();
   const [slide, setSlide] = useState({ current: 0, previous: -1, round: 0 });
+  const [messageValue, setMessageValue] = useState("");
   const { scrollYProgress } = useScroll({ target: windowRef, offset: ["start end", "end start"] });
   const drift = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
   const count = images.length;
+
+  useEffect(() => {
+    if (prefillKey && prefillMessage) {
+      setMessageValue(prefillMessage);
+    }
+  }, [prefillKey, prefillMessage]);
 
   useEffect(() => {
     if (!inView || reduce || count < 2) return;
@@ -93,7 +104,14 @@ const ContactColumnWindow = ({
             ))}
             <label className="flex min-w-0 flex-col gap-2 sm:col-span-2">
               <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">{labels.message}</p>
-              <textarea name="message" rows={3} required className="w-full resize-none border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground" />
+              <textarea
+                name="message"
+                rows={prefillKey ? 5 : 3}
+                required
+                value={messageValue}
+                onChange={(e) => setMessageValue(e.target.value)}
+                className="w-full resize-none border-b border-input bg-transparent py-2.5 text-[length:var(--text-body)] text-foreground outline-none transition-colors focus:border-foreground"
+              />
             </label>
             <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
               <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="btn-pair group inline-flex items-center gap-[2px] rounded-full">
