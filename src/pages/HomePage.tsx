@@ -135,7 +135,7 @@ export default function HomePage() {
       <div id="testimonial" data-webild-section="TestimonialDeepCoverflow" data-webild-section-id="TestimonialDeepCoverflow-1" data-section="testimonial">
         <TestimonialDeepCoverflow
           title="What Homeowners Say"
-          description="Trusted by hundreds for their home improvement projects."
+          description="Trusted by hundreds for their floor improvement projects."
           items={[
             {
               name: "Mark D.",
