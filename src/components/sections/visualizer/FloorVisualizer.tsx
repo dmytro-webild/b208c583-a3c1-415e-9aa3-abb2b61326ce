@@ -529,10 +529,10 @@ const FloorVisualizer = ({
 
         {/* Main interactive workbench */}
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
+          initial={reduce ? false : { opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
           className="mt-[clamp(1.5rem,2.5vw,2.25rem)] grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6"
         >
           {/* Left: Interactive Photo Preview */}

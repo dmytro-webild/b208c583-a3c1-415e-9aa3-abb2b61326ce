@@ -84,10 +84,10 @@ const ContactColumnWindow = ({
           <MaskedLineReveal tag="h2" text={title} className="text-balance text-[length:var(--text-h2)] leading-[1.1]" />
           <motion.form
             onSubmit={form.onSubmit}
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={reduce ? false : { opacity: 1, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
+            viewport={{ once: true, amount: 0 }}
+            transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
             className="mt-[clamp(1.25rem,2vw,2rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-6 sm:grid-cols-2"
           >
             {form.honeypot}
@@ -135,8 +135,8 @@ const ContactColumnWindow = ({
               {[0, 1, 2, 3].map((strip) => (
                 <motion.div
                   key={strip}
-                  initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-                  animate={play ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
+                  initial={reduce || slide.round === 0 ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+                  animate={play || slide.round === 0 ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
                   transition={{ duration: kit.slow, ease: kit.easeInOut, delay: strip * 0.07 }}
                   style={{ left: `${strip * 25}%` }}
                   className="absolute inset-y-0 w-[25.2%] overflow-hidden"
