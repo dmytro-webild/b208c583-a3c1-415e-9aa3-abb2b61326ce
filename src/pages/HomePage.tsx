@@ -1,0 +1,230 @@
+import HeroColumnGrid from "@/components/sections/hero/HeroColumnGrid";
+import AboutIntroStatement from "@/components/sections/about/AboutIntroStatement";
+import GalleryProjectTrack from "@/components/sections/gallery/GalleryProjectTrack";
+import MetricsRingPanel from "@/components/sections/metrics/MetricsRingPanel";
+import TestimonialDeepCoverflow from "@/components/sections/testimonial/TestimonialDeepCoverflow";
+import FaqGlyphRows from "@/components/sections/faq/FaqGlyphRows";
+import ContactColumnWindow from "@/components/sections/contact/ContactColumnWindow";
+import LoaderHairlineColumns from "@/components/loaders/LoaderHairlineColumns";
+
+export default function HomePage() {
+  return (
+    <>
+      <LoaderHairlineColumns
+        brand="Liberty Epoxy"
+      />
+
+      <div id="hero" data-webild-section="HeroColumnGrid" data-webild-section-id="HeroColumnGrid-1" data-section="hero" data-scene>
+        <HeroColumnGrid
+          title="Durable, Stunning Epoxy Flooring Solutions"
+          description="Premium industrial grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
+          primaryButton={{
+            text: "Get Free Quote",
+            href: "#contact"
+          }}
+          imageSrc="https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg"
+          imageAlt="empty industrial parking garage"
+          introDelay={1.7}
+        />
+      </div>
+
+      <div id="about" data-webild-section="AboutIntroStatement" data-webild-section-id="AboutIntroStatement-1" data-section="about">
+        <AboutIntroStatement
+          label="Our Craft"
+          title="Liberty Epoxy blends precision engineering with artistic design to deliver durable epoxy floors that are built to last and look extraordinary."
+          button={{
+            text: "Explore Finishes",
+            href: "#gallery"
+          }}
+          imageSrc="https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg"
+          imageAlt="Empty garage with parking lots with concrete ceiling and flooring and pillars marked with numbers"
+        />
+      </div>
+
+      <div id="gallery" data-webild-section="GalleryProjectTrack" data-webild-section-id="GalleryProjectTrack-1" data-section="gallery" data-scene>
+        <GalleryProjectTrack
+          title="Visualize Your New Home"
+          hoverLabel="View Details"
+          button={{
+            text: "Get Free Quote",
+            href: "#contact"
+          }}
+          items={[
+            {
+              title: "Garage Transformation",
+              imageSrc: "https://img.b2bpic.net/free-photo/spaces-parking-lot_1127-35.jpg",
+              imageAlt: "Spaces in a parking lot",
+              href: "#contact"
+            },
+            {
+              title: "Modern Living Room",
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349198.jpg",
+              imageAlt: "Neon robot vacuum cleaner",
+              href: "#contact"
+            },
+            {
+              title: "Retail Boutique Shop",
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-empty-seats-with-shadows_122409-20.jpg",
+              imageAlt: "High angle empty seats with shadows",
+              href: "#contact"
+            },
+            {
+              title: "Commercial Warehouse",
+              imageSrc: "https://img.b2bpic.net/free-photo/city-built-interior-reflection-sign_1127-2361.jpg",
+              imageAlt: "basement playroom light reflective epoxy floor",
+              href: "#contact"
+            },
+            {
+              title: "Kitchen & Pantry",
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349273.jpg",
+              imageAlt: "Neon robot vacuum cleaner",
+              href: "#contact"
+            },
+            {
+              title: "Office Lobby Finish",
+              imageSrc: "https://img.b2bpic.net/free-photo/futuristic-store-with-abstract-concept-architecture_23-2150861962.jpg",
+              imageAlt: "Futuristic store with abstract concept and architecture",
+              href: "#contact"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="metrics" data-webild-section="MetricsRingPanel" data-webild-section-id="MetricsRingPanel-1" data-section="metrics">
+        <MetricsRingPanel
+          title="By The Numbers"
+          items={[
+            {
+              value: "1,200+",
+              label: "Projects Completed"
+            },
+            {
+              value: "15",
+              label: "Years Experience"
+            },
+            {
+              value: "99%",
+              label: "Happy Clients"
+            },
+            {
+              value: "5-Star",
+              label: "Quality Rating"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="testimonial" data-webild-section="TestimonialDeepCoverflow" data-webild-section-id="TestimonialDeepCoverflow-1" data-section="testimonial">
+        <TestimonialDeepCoverflow
+          title="What Homeowners Say"
+          description="Trusted by hundreds for their home improvement projects."
+          items={[
+            {
+              name: "Mark D.",
+              role: "Homeowner",
+              quote: "The new garage floor looks professional and is incredibly durable.",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-young-man-posing-vintage-portrait_23-2150795126.jpg",
+              imageAlt: "Medium shot young man posing vintage portrait"
+            },
+            {
+              name: "Sarah P.",
+              role: "Homeowner",
+              quote: "Stunning results in our kitchen, easy to clean and stylish.",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-charming-brunette-dressed-stylish-clothes-smiling-while-leaning-against-brick-wall-room-with-loft-interior_613910-9375.jpg",
+              imageAlt: "Portrait of a beautiful charming brunette dressed in stylish clothes smiling while leaning against a brick wall in a room with loft interior."
+            },
+            {
+              name: "Jason T.",
+              role: "Business Owner",
+              quote: "Elite Epoxy transformed our shop floor. Highly recommended.",
+              imageSrc: "https://img.b2bpic.net/free-photo/happy-bearded-man-standing-with-crossed-arms-near-desktop-office-with-loft-interior_613910-18715.jpg",
+              imageAlt: "Happy bearded man standing with crossed arms near desktop in office with loft interior."
+            },
+            {
+              name: "Emily R.",
+              role: "Homeowner",
+              quote: "Fast, friendly, and exceptional finish quality.",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-asian-woman-with-headphones-using-smartphone-living-room-couch_1308-189014.jpg",
+              imageAlt: "Smiling Asian Woman with Headphones Using Smartphone on Living Room Couch"
+            },
+            {
+              name: "David L.",
+              role: "Contractor",
+              quote: "They are the go-to team for any custom epoxy project.",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-male-builder-engineer-overalls-helmet-light-background-space-text_169016-66831.jpg",
+              imageAlt: "Portrait of a male builder Engineer in overalls and helmet on a light background Space for text"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="faq" data-webild-section="FaqGlyphRows" data-webild-section-id="FaqGlyphRows-1" data-section="faq">
+        <FaqGlyphRows
+          label="Support"
+          title="Frequently Asked Questions"
+          description="Answers to common concerns about our premium epoxy flooring process."
+          button={{
+            text: "Contact us",
+            href: "#contact"
+          }}
+          items={[
+            {
+              title: "How long does installation take?",
+              description: "Most installations take 2-3 days including preparation and cure time."
+            },
+            {
+              title: "Is epoxy flooring slippery?",
+              description: "We add anti-slip textures to ensure safety in all environments."
+            },
+            {
+              title: "Can I choose my colors?",
+              description: "Yes, we offer an extensive library of colors and custom flake blends."
+            },
+            {
+              title: "How do I prepare my floor before installation?",
+              description: "Simply clear vehicles and personal items from the area. Our crew manages complete concrete surface preparation, crack repair, and diamond grinding."
+            },
+            {
+              title: "How durable is industrial epoxy flooring?",
+              description: "Industrial-grade epoxy bonds chemically to concrete, resisting vehicle weight, hot tires, heavy impacts, and chemical spills far longer than standard paint."
+            },
+            {
+              title: "How do I clean and maintain epoxy floors?",
+              description: "Regular sweeping and occasional mopping with mild detergent keep the surface pristine. The non-porous finish repels moisture, oils, and chemical spills."
+            }
+          ]}
+        />
+      </div>
+
+      <div id="contact" data-webild-section="ContactColumnWindow" data-webild-section-id="ContactColumnWindow-1" data-section="contact">
+        <ContactColumnWindow
+          title="Get Your Custom Quote"
+          submitText="Request Quote"
+          successText="Thank you. We will contact you with your quote."
+          images={[
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/male-painter-overalls-doing-his-work-car-shop_23-2149750009.jpg",
+              imageAlt: "Male painter in overalls doing his work at the car shop"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/neon-robot-vacuum-cleaner_23-2151349210.jpg",
+              imageAlt: "Neon robot vacuum cleaner"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/road-cement-sign-transportation-large_1127-2357.jpg",
+              imageAlt: "road cement sign transportation large"
+            }
+          ]}
+          sendingText="Sending quote request..."
+          errorText="Submission failed, please try again"
+          labels={{
+            name: "Full Name",
+            company: "Space Type (Garage/Home)",
+            email: "Email Address",
+            message: "Project Details & Sq Footage"
+          }}
+        />
+      </div>
+    </>
+  );
+}
