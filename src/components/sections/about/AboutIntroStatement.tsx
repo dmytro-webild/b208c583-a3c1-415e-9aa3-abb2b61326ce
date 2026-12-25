@@ -41,8 +41,8 @@ const AboutIntroStatement = ({
   });
 
   return (
-    <section aria-label={ariaLabel ?? label ?? "About"} className={cn("relative z-10 flex min-h-svh flex-col bg-background pb-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-start gap-[clamp(1.5rem,2.4vw,2rem)] py-[var(--section-space)]">
+    <section aria-label={ariaLabel ?? label ?? "About"} className={cn("relative z-10 flex flex-col bg-background pb-[clamp(2rem,3.5vw,3.5rem)] text-foreground", className)}>
+      <div className="mx-auto flex w-[var(--container)] flex-col items-start gap-[clamp(1.25rem,2vw,1.75rem)] pb-[clamp(2rem,3.5vw,3rem)] pt-[var(--section-space)]">
         {label && (
           <motion.div
             initial={reduce ? false : { scaleX: 0 }}
@@ -88,7 +88,7 @@ const AboutIntroStatement = ({
         initial={reduce ? false : "hidden"}
         whileInView="shown"
         viewport={{ once: true, amount: 0 }}
-        className="relative h-[80svh] w-full lg:h-svh"
+        className="relative h-[52svh] w-full lg:h-[68svh]"
       >
         <motion.div data-nav-dark style={reduce ? undefined : { clipPath }} className="absolute inset-0 overflow-hidden will-change-[clip-path]">
           <motion.div

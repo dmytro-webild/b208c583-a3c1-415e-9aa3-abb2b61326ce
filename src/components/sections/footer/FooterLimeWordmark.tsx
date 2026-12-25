@@ -74,7 +74,7 @@ const FooterLimeWordmark = ({
           <div key={column} className="border-l border-[color-mix(in_srgb,var(--deep-foreground)_8%,transparent)] last:border-r" />
         ))}
       </div>
-      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(3.5rem,7.5vw,7rem)]">
+      <footer className="relative mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,5vw,4.5rem)]">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between lg:gap-[var(--gap)]">
           <div className="flex max-w-[25rem] flex-col items-start gap-4">
             {description && (

@@ -39,17 +39,6 @@ export default function HomePage() {
           imageAlt="empty industrial parking garage"
           introDelay={1.7}
         />
-      </div> <div id="about" data-webild-section="AboutIntroStatement" data-webild-section-id="AboutIntroStatement-1" data-section="about">
-        <AboutIntroStatement
-          label="Our Craft"
-          title="Liberty Epoxy blends precision engineering with artistic design to deliver durable epoxy floors that are built to last and look extraordinary."
-          button={{
-            text: "Explore Finishes",
-            href: "#gallery"
-          }}
-          imageSrc="https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg?_wi=2"
-          imageAlt="Empty garage with parking lots with concrete ceiling and flooring and pillars marked with numbers"
-        />
       </div> <div id="gallery" data-webild-section="GalleryProjectTrack" data-webild-section-id="GalleryProjectTrack-1" data-section="gallery" data-scene>
         <GalleryProjectTrack
           title="Visualize Your New Home"
@@ -230,7 +219,6 @@ export default function HomePage() {
           prefillKey={quotePrefill.key}
         />
       </div>
-
       <div
         data-page-background="metallic-garage-floor"
         className="relative isolate min-h-svh bg-background"

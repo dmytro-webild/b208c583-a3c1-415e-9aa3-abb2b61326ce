@@ -533,7 +533,7 @@ const FloorVisualizer = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-          className="mt-[clamp(2rem,3.5vw,3.5rem)] grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8"
+          className="mt-[clamp(1.5rem,2.5vw,2.25rem)] grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-6"
         >
           {/* Left: Interactive Photo Preview */}
           <div className="flex flex-col gap-3 lg:sticky lg:top-[5.5rem] lg:col-span-7 xl:col-span-8">
@@ -839,7 +839,7 @@ const FloorVisualizer = ({
           </div>
 
           {/* Right: Controls Panel */}
-          <div className="flex flex-col gap-6 rounded-[var(--radius-card)] border border-border bg-card p-5 sm:p-6 lg:col-span-5 xl:col-span-4">
+          <div className="flex flex-col gap-4 rounded-[var(--radius-card)] border border-border bg-card p-4 sm:p-5 lg:col-span-5 xl:col-span-4">
             {/* Step 1: Describe your idea */}
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2">

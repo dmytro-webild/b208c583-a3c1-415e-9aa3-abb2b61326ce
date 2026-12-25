@@ -116,7 +116,7 @@ const FaqGlyphRows = ({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? -1 : index)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-[1rem] py-[clamp(1.25rem,2vw,1.75rem)] text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-[1rem] py-[clamp(1rem,1.5vw,1.25rem)] text-left"
                 >
                   <p className="min-w-0 text-balance text-[length:var(--text-body-lg)] leading-[1.3] tracking-[-0.02em] [font-family:var(--font-heading)] [overflow-wrap:anywhere]">{item.title}</p>
                   <motion.div
@@ -143,7 +143,7 @@ const FaqGlyphRows = ({
                         initial={reduce ? false : { opacity: 0, y: "1rem" }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: kit.base, ease: kit.ease, delay: 0.1 }}
-                        className="max-w-[40rem] pb-[clamp(1.25rem,2vw,1.75rem)] pr-[3.25rem] text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
+                        className="max-w-[40rem] pb-[clamp(1rem,1.5vw,1.25rem)] pr-[3.25rem] text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
                       >
                         {item.description}
                       </motion.p>
