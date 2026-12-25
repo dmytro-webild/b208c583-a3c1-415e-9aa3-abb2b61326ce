@@ -29,7 +29,7 @@ export default function HomePage() {
         brand="Liberty Epoxy"
       /> <div id="hero" data-webild-section="HeroColumnGrid" data-webild-section-id="HeroColumnGrid-1" data-section="hero" data-scene>
         <HeroColumnGrid
-          title="Durable, Stunning Epoxy Flooring Solutions"
+          title="Durable, Stunning Epoxy Flooring LIberty SoLlutions"
           description="Premium Proffesional grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
           primaryButton={{
             text: "Get Free Quote",
