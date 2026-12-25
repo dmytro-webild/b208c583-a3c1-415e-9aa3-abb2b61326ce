@@ -150,10 +150,10 @@ const TestimonialDeepCoverflow = ({
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (drag.current = null)}
-        className="mx-auto mt-[clamp(1.5rem,3vw,3rem)] w-[var(--container)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
+        className="mx-auto mt-[clamp(1.25rem,2.25vw,2.25rem)] w-[var(--container)] cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         {reduce ? (
-          <div className="mx-auto aspect-[3/4] h-[clamp(14rem,40vw,26rem)] overflow-hidden rounded-[var(--radius-card)] bg-card">
+          <div className="mx-auto aspect-[3/4] h-[clamp(13rem,30vw,21rem)] overflow-hidden rounded-[var(--radius-card)] bg-card">
             <Media src={current.imageSrc} alt={current.imageAlt ?? current.name} draggable={false} loading="lazy" decoding="async" className="size-full object-cover object-top" />
           </div>
         ) : (
@@ -163,7 +163,7 @@ const TestimonialDeepCoverflow = ({
             flowProgress={flow}
             flowStep={64}
             flowLoop={loop}
-            className="h-[clamp(14rem,40vw,26rem)]"
+            className="h-[clamp(13rem,30vw,21rem)]"
             stageClassName="aspect-[3/4] h-full"
             cardClassName="rounded-[var(--radius-card)] bg-card"
             imageFrameClassName="rounded-none"
@@ -171,7 +171,7 @@ const TestimonialDeepCoverflow = ({
         )}
       </div>
 
-      <div className="mx-auto mt-[clamp(1.5rem,3vw,2.5rem)] flex w-[var(--container)] flex-col gap-[clamp(1.25rem,2.4vw,2rem)] lg:flex-row lg:items-start lg:justify-center">
+      <div className="mx-auto mt-[clamp(1.25rem,2vw,1.75rem)] flex w-[var(--container)] flex-col gap-[clamp(1.25rem,2.4vw,2rem)] lg:flex-row lg:items-start lg:justify-center">
         <div className="flex min-w-0 items-start gap-[clamp(1rem,2.4vw,2rem)] lg:max-w-[44rem] lg:flex-1">
           <motion.div style={reduce ? undefined : { rotate: turn }} className="shrink-0">
             <HydraGlyph variant="ring" className="size-[2.75rem] lg:size-[3.5rem]" />

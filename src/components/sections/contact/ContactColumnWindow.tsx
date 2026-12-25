@@ -88,7 +88,7 @@ const ContactColumnWindow = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: kit.base, ease: kit.ease, delay: 0.15 }}
-            className="mt-[clamp(1.5rem,3vw,3rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-8 sm:grid-cols-2"
+            className="mt-[clamp(1.25rem,2vw,2rem)] grid grid-cols-1 gap-x-[var(--gap)] gap-y-6 sm:grid-cols-2"
           >
             {form.honeypot}
             {fieldDefs.map((field) => (
@@ -128,7 +128,7 @@ const ContactColumnWindow = ({
             </div>
           </motion.form>
         </div>
-        <div ref={windowRef} className="relative h-[26rem] overflow-hidden rounded-[var(--radius-image)] lg:h-auto lg:min-h-[32rem]">
+        <div ref={windowRef} className="relative h-[22rem] overflow-hidden rounded-[var(--radius-image)] lg:h-auto lg:min-h-[26rem]">
           <motion.div style={{ y: reduce ? 0 : drift }} className="absolute inset-x-0 -top-[6%] h-[112%]">
             {previous && <Media src={previous.imageSrc} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
             <div key={slide.round} role="img" aria-label={current.imageAlt ?? ""} className="absolute inset-0">

@@ -39,7 +39,7 @@ const MetricsRingPanel = ({ title = "Our numbers", items = DEFAULT_ITEMS, ariaLa
         initial={reduce ? false : "closed"}
         whileInView="open"
         viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto grid w-[var(--container)] gap-[0.5rem] lg:grid-cols-2 lg:grid-rows-[minmax(min(47vw,39.75rem),auto)]"
+        className="mx-auto grid w-[var(--container)] gap-[0.5rem] lg:grid-cols-2 lg:grid-rows-[minmax(min(36vw,28rem),auto)]"
       >
         <motion.div
           ref={panelRef}
@@ -79,11 +79,11 @@ const MetricsRingPanel = ({ title = "Our numbers", items = DEFAULT_ITEMS, ariaLa
         <motion.div
           data-tone="deep"
           variants={{ closed: { clipPath: "inset(0% 100% 0% 0%)" }, open: { clipPath: "inset(0% 0% 0% 0%)", transition: open } }}
-          className="flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] px-[clamp(0.75rem,3vw,3rem)] py-[clamp(1.5rem,4vw,4rem)]"
+          className="flex items-center justify-center overflow-hidden rounded-[var(--radius-card)] px-[clamp(0.75rem,2.5vw,2.5rem)] py-[clamp(1rem,2.5vw,2.5rem)]"
         >
           <ul className="grid w-full grid-cols-2">
             {items.map((item, index) => (
-              <li key={index} className="relative flex min-w-0 flex-col items-center justify-center gap-[0.5rem] px-[clamp(0.5rem,2vw,2rem)] py-[clamp(1.75rem,4vw,3.5rem)] text-center [container-type:inline-size]">
+              <li key={index} className="relative flex min-w-0 flex-col items-center justify-center gap-[0.5rem] px-[clamp(0.5rem,2vw,2rem)] py-[clamp(1.25rem,2.75vw,2.25rem)] text-center [container-type:inline-size]">
                 {index >= 2 && (
                   <motion.div
                     aria-hidden="true"

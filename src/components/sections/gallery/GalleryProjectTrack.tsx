@@ -132,7 +132,7 @@ const GalleryProjectTrack = ({
   );
 
   return (
-    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background pb-[var(--section-space)] text-foreground", className)}>
+    <section data-scene aria-label={ariaLabel ?? title} className={cn("relative bg-background pb-[clamp(1.5rem,3vw,2.5rem)] text-foreground", className)}>
       <div ref={trackRef}>
         <HorizontalScrollSection
           progress={false}

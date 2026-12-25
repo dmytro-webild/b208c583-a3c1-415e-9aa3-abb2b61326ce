@@ -93,8 +93,8 @@ const HorizontalScene = ({ children, header, className = "", trackClassName = ""
   return (
     <div ref={outerRef} style={{ height }} className={cn("relative w-full", className)}>
       <div ref={boxRef} className={cn("sticky top-0 ml-[calc(50%-50vw)] flex h-svh w-[100vw] flex-col overflow-hidden", compact && "justify-center")}>
-        {header && <div className={cn("relative z-10 mx-auto w-full max-w-6xl px-6", compact ? "pt-[clamp(4rem,9svh,6rem)]" : "pt-8", headerClassName)}>{header}</div>}
-        <div className={cn("flex items-center", compact ? "mt-[clamp(2rem,4vw,3.5rem)]" : "min-h-0 flex-1", bodyClassName)}>
+        {header && <div className={cn("relative z-10 mx-auto w-full max-w-6xl px-6", compact ? "pt-[clamp(3rem,6svh,4.5rem)]" : "pt-8", headerClassName)}>{header}</div>}
+        <div className={cn("flex items-center", compact ? "mt-[clamp(1.5rem,3vw,2.5rem)]" : "min-h-0 flex-1", bodyClassName)}>
           <motion.div ref={trackRef} style={{ x }} className={cn("flex w-max gap-4 px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] will-change-transform md:gap-6", trackClassName)}>
             {Children.map(children, (child) => (
               <div className="shrink-0">{child}</div>

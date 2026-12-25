@@ -61,7 +61,7 @@
   --gutter: 1rem;
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(6.25rem, 4.857rem + 5.714vw, 10rem);
+  --section-space: clamp(4rem, 3.2rem + 3.2vw, 6rem);
   --gap: 1rem;
   --grid-columns: 12;
 
