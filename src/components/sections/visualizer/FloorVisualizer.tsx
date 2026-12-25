@@ -145,7 +145,7 @@ const ColorPickerRow = ({ label, value, swatches, onChange }: ColorPickerRowProp
 const FloorVisualizer = ({
   label = "Interactive Preview",
   title = "Visualize Your Floor",
-  description = "Upload a photo of your space, enter your color preferences, or describe the look you have in mind to see how your epoxy floor could feel.",
+  description = "Upload a photo of your space, enter your color preferences, or describe the look you have in mind to see how your visions can come to life.",
   onUseForQuote,
   ariaLabel,
   className,
