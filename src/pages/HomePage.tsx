@@ -87,8 +87,6 @@ export default function HomePage() {
             }
           ]}
         />
-      </div> <div id="visualizer" data-webild-section="FloorVisualizer" data-webild-section-id="FloorVisualizer-1" data-section="visualizer" data-tone="deep">
-        <FloorVisualizer onUseForQuote={handleUseForQuote} />
       </div> <div id="metrics" data-webild-section="MetricsRingPanel" data-webild-section-id="MetricsRingPanel-1" data-section="metrics">
         <MetricsRingPanel
           title="By The Numbers"
