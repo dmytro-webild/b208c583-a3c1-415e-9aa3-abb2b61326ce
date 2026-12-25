@@ -154,7 +154,7 @@ const TestimonialDeepCoverflow = ({
       >
         {reduce ? (
           <div className="mx-auto aspect-[3/4] h-[clamp(14rem,40vw,26rem)] overflow-hidden rounded-[var(--radius-card)] bg-card">
-            <Media src={current.imageSrc} alt={current.imageAlt ?? current.name} draggable={false} loading="lazy" decoding="async" className="size-full object-cover" />
+            <Media src={current.imageSrc} alt={current.imageAlt ?? current.name} draggable={false} loading="lazy" decoding="async" className="size-full object-cover object-top" />
           </div>
         ) : (
           <CoverflowTeam

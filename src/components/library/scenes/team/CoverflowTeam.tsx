@@ -66,9 +66,9 @@ const Card = ({ item, offset, maxDistance, angle, count, progress, flow, flowSte
     >
       <div className={cn("relative min-h-0 w-full flex-1 overflow-hidden rounded-[inherit]", imageFrameClassName)}>
         {item.videoSrc ? (
-          <video src={item.videoSrc} poster={item.imageSrc} autoPlay={!reduceVideo} muted loop playsInline aria-label={item.imageAlt} className="size-full object-cover" />
+          <video src={item.videoSrc} poster={item.imageSrc} autoPlay={!reduceVideo} muted loop playsInline aria-label={item.imageAlt} className="size-full object-cover object-top" />
         ) : (
-          <MotionMedia src={item.imageSrc} alt={item.imageAlt ?? ""} draggable={false} loading="lazy" decoding="async" className="size-full object-cover" style={{ scale: imageScale }} />
+          <MotionMedia src={item.imageSrc} alt={item.imageAlt ?? ""} draggable={false} loading="lazy" decoding="async" className="size-full object-cover object-top" style={{ scale: imageScale }} />
         )}
       </div>
       {item.caption}

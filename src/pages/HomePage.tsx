@@ -141,36 +141,36 @@ export default function HomePage() {
               name: "Mark D.",
               role: "Homeowner",
               quote: "The new garage floor looks professional and is incredibly durable.",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-young-man-posing-vintage-portrait_23-2150795126.jpg",
-              imageAlt: "Medium shot young man posing vintage portrait"
+              imageSrc: "https://img.b2bpic.net/free-photo/corporate-portrait-two-business-experts-with-papers-outdoors-papers-outside-office_1262-12321.jpg",
+              imageAlt: "Corporate portrait of two business experts with papers outdoors papers outside office."
             },
             {
               name: "Sarah P.",
               role: "Homeowner",
               quote: "Stunning results in our kitchen, easy to clean and stylish.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-charming-brunette-dressed-stylish-clothes-smiling-while-leaning-against-brick-wall-room-with-loft-interior_613910-9375.jpg",
-              imageAlt: "Portrait of a beautiful charming brunette dressed in stylish clothes smiling while leaning against a brick wall in a room with loft interior."
+              imageSrc: "https://img.b2bpic.net/free-photo/confident-happy-enthusiastic-woman-pointing-up_176420-16220.jpg",
+              imageAlt: "Confident happy, enthusiastic woman pointing up"
             },
             {
               name: "Jason T.",
               role: "Business Owner",
               quote: "Elite Epoxy transformed our shop floor. Highly recommended.",
-              imageSrc: "https://img.b2bpic.net/free-photo/happy-bearded-man-standing-with-crossed-arms-near-desktop-office-with-loft-interior_613910-18715.jpg",
-              imageAlt: "Happy bearded man standing with crossed arms near desktop in office with loft interior."
+              imageSrc: "https://img.b2bpic.net/free-photo/cheerful-bearded-young-man-eating-breakfast-home_171337-19872.jpg",
+              imageAlt: "Cheerful bearded young man eating breakfast at home"
             },
             {
               name: "Emily R.",
               role: "Homeowner",
               quote: "Fast, friendly, and exceptional finish quality.",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiling-asian-woman-with-headphones-using-smartphone-living-room-couch_1308-189014.jpg",
-              imageAlt: "Smiling Asian Woman with Headphones Using Smartphone on Living Room Couch"
+              imageSrc: "https://img.b2bpic.net/free-photo/attractive-brunette_1098-20010.jpg",
+              imageAlt: "Attractive brunette"
             },
             {
               name: "David L.",
               role: "Contractor",
               quote: "They are the go-to team for any custom epoxy project.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-male-builder-engineer-overalls-helmet-light-background-space-text_169016-66831.jpg",
-              imageAlt: "Portrait of a male builder Engineer in overalls and helmet on a light background Space for text"
+              imageSrc: "https://img.b2bpic.net/free-photo/young-businessman-happy-expression_1194-1600.jpg",
+              imageAlt: "young businessman happy expression"
             }
           ]}
         />
