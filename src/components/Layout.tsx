@@ -22,6 +22,10 @@ export default function Layout() {
               href: "#testimonial"
             },
             {
+              name: "Instagram",
+              href: "#instagram"
+            },
+            {
               name: "FAQ",
               href: "#faq"
             }
@@ -72,6 +76,10 @@ export default function Layout() {
                   href: "#testimonial"
                 },
                 {
+                  text: "Instagram Feed",
+                  href: "#instagram"
+                },
+                {
                   text: "FAQ",
                   href: "#faq"
                 },
@@ -86,7 +94,7 @@ export default function Layout() {
               links: [
                 {
                   text: "Instagram",
-                  href: "#"
+                  href: "https://www.instagram.com/ant.terry_/"
                 },
                 {
                   text: "Facebook",

@@ -6,6 +6,7 @@ import GalleryProjectTrack from "@/components/sections/gallery/GalleryProjectTra
 import FloorVisualizer from "@/components/sections/visualizer/FloorVisualizer";
 import MetricsRingPanel from "@/components/sections/metrics/MetricsRingPanel";
 import TestimonialDeepCoverflow from "@/components/sections/testimonial/TestimonialDeepCoverflow";
+import InstagramFeedSection from "@/components/sections/social/InstagramFeedSection";
 import FaqGlyphRows from "@/components/sections/faq/FaqGlyphRows";
 import ContactColumnWindow from "@/components/sections/contact/ContactColumnWindow";
 import LoaderHairlineColumns from "@/components/loaders/LoaderHairlineColumns";
@@ -202,6 +203,19 @@ export default function HomePage() {
                 imageAlt: "young businessman happy expression"
               }
             ]}
+          />
+        </div>
+
+        <div id="instagram" data-webild-section="InstagramFeedSection" data-webild-section-id="InstagramFeedSection-1" data-section="instagram">
+          <InstagramFeedSection
+            label="Instagram"
+            title="Follow Our Latest Floors"
+            description="Follow along on Instagram for custom metallic pours, flake garages, and commercial epoxy projects."
+            handle="@ant.terry_"
+            bio="Liberty Epoxy — Custom metallic, flake & commercial coatings"
+            profileUrl="https://www.instagram.com/ant.terry_/"
+            buttonText="Follow @ant.terry_"
+            className="bg-background/55"
           />
         </div>
 
