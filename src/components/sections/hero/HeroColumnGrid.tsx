@@ -15,6 +15,7 @@ type HeroColumnGridProps = {
   imageAlt?: string;
   scrollHint?: string;
   introDelay?: number;
+  showOverlay?: boolean;
   ariaLabel?: string;
   className?: string;
 };
@@ -39,6 +40,7 @@ const HeroColumnGrid = ({
   imageAlt = "",
   scrollHint = "",
   introDelay = 0,
+  showOverlay = true,
   ariaLabel,
   className = "",
 }: HeroColumnGridProps) => {
@@ -95,33 +97,35 @@ const HeroColumnGrid = ({
           />
         </div>
 
-        <motion.div
-          style={{ opacity: textOpacity, y: textY }}
-          className="absolute inset-0 z-[3] mx-auto flex w-[var(--container)] flex-col items-center justify-center pt-[4.5rem] text-center"
-        >
-          <MaskedLineReveal
-            tag="h1"
-            text={title}
-            immediate
-            delay={introDelay}
-            stagger={0.1}
-            duration={1.1}
-            className="w-[min(100%,44rem)] text-balance text-center font-[family-name:var(--font-heading)] text-[length:calc(var(--text-display)*1.2)] leading-[1.1] tracking-[-0.05em] text-white [font-weight:var(--heading-weight)] lg:text-[length:var(--text-display)]"
-          />
-          {description && (
-            <motion.p
-              {...rise(introDelay + 0.2)}
-              className="mt-[1.5rem] w-[min(100%,31.25rem)] text-balance text-[length:calc(var(--text-body)*1.06)] leading-[1.35] tracking-[-0.03em] text-white/90"
-            >
-              {description}
-            </motion.p>
-          )}
-          {primaryButton && (
-            <motion.div {...rise(introDelay + 0.32)} className="mt-[1.5rem]">
-              <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
-            </motion.div>
-          )}
-        </motion.div>
+        {showOverlay && (
+          <motion.div
+            style={{ opacity: textOpacity, y: textY }}
+            className="absolute inset-0 z-[3] mx-auto flex w-[var(--container)] flex-col items-center justify-center pt-[4.5rem] text-center"
+          >
+            <MaskedLineReveal
+              tag="h1"
+              text={title}
+              immediate
+              delay={introDelay}
+              stagger={0.1}
+              duration={1.1}
+              className="w-[min(100%,44rem)] text-balance text-center font-[family-name:var(--font-heading)] text-[length:calc(var(--text-display)*1.2)] leading-[1.1] tracking-[-0.05em] text-white [font-weight:var(--heading-weight)] lg:text-[length:var(--text-display)]"
+            />
+            {description && (
+              <motion.p
+                {...rise(introDelay + 0.2)}
+                className="mt-[1.5rem] w-[min(100%,31.25rem)] text-balance text-[length:calc(var(--text-body)*1.06)] leading-[1.35] tracking-[-0.03em] text-white/90"
+              >
+                {description}
+              </motion.p>
+            )}
+            {primaryButton && (
+              <motion.div {...rise(introDelay + 0.32)} className="mt-[1.5rem]">
+                <HydraArrowPill text={primaryButton.text} href={primaryButton.href} tone="lime" />
+              </motion.div>
+            )}
+          </motion.div>
+        )}
 
         {scrollHint && (
           <motion.p

@@ -38,6 +38,7 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/structure-indoor-automobile-basement-large_1127-2362.jpg?_wi=2"
           imageAlt="empty industrial parking garage"
           introDelay={1.7}
+          showOverlay={false}
         />
       </div> <div id="gallery" data-webild-section="GalleryProjectTrack" data-webild-section-id="GalleryProjectTrack-1" data-section="gallery" data-scene>
         <GalleryProjectTrack
