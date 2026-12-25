@@ -27,20 +27,8 @@ export default function HomePage() {
     <>
       <LoaderHairlineColumns
         brand="Liberty Epoxy"
-      /> <div id="hero" data-webild-section="HeroColumnGrid" data-webild-section-id="HeroColumnGrid-1" data-section="hero" data-scene>
-        <HeroColumnGrid
-          title="Durable, Stunning Epoxy Flooring LIberty SoLlutions"
-          description="Premium Proffesional grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
-          primaryButton={{
-            text: "Get Free Quote",
-            href: "#contact"
-          }}
-          imageSrc=""
-          imageAlt=""
-          introDelay={1.7}
-          showOverlay={false}
-        />
-      </div> <div id="gallery" data-webild-section="GalleryProjectTrack" data-webild-section-id="GalleryProjectTrack-1" data-section="gallery" data-scene>
+      />
+      <div id="gallery" data-webild-section="GalleryProjectTrack" data-webild-section-id="GalleryProjectTrack-1" data-section="gallery" data-scene>
         <GalleryProjectTrack
           title="Visualize Your New Home"
           hoverLabel="View Details"
