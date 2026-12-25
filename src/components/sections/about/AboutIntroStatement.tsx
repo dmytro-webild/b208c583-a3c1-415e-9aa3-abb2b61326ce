@@ -100,10 +100,6 @@ const AboutIntroStatement = ({
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid grid-cols-4">
             {[0, 1, 2, 3].map((column) => (
               <div key={column} className="relative h-full">
-                <motion.div
-                  variants={{ hidden: { scaleY: 1 }, shown: { scaleY: 0, transition: { duration: kit.base, ease: wipe, delay: column * 0.05 } } }}
-                  className="absolute inset-0 origin-top bg-background"
-                />
                 {column > 0 && (
                   <motion.div
                     variants={{ hidden: { scaleY: 0 }, shown: { scaleY: 1, transition: { duration: kit.slow, ease: wipe, delay: 0.2 + column * 0.07 } } }}
