@@ -68,12 +68,12 @@ export const ACCENT_SWATCHES: ColorSwatch[] = [
 export const SAMPLE_SPACES: SampleSpace[] = [
   {
     id: "garage",
-    label: "Garage Bay",
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-garage-with-parking-lots-with-concrete-ceiling-flooring-pillars-marked-with-numbers_342744-1241.jpg",
-    imageAlt: "Empty concrete garage space with numbered pillars ready for epoxy coating preview",
+    label: "Home Garage",
+    imageSrc: "photo://empty standard residential house garage interior with bare concrete floor",
+    imageAlt: "Empty standard residential house garage with bare concrete floor ready for epoxy coating preview",
     quad: [
-      { x: 0, y: 0.62 },
-      { x: 1, y: 0.62 },
+      { x: 0, y: 0.6 },
+      { x: 1, y: 0.6 },
       { x: 1, y: 1 },
       { x: 0, y: 1 },
     ],
