@@ -31,7 +31,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroColumnGrid" data-webild-section-id="HeroColumnGrid-1" data-section="hero" data-scene>
         <HeroColumnGrid
           title="Durable, Stunning Epoxy Flooring Solutions"
-          description="Premium industrial grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
+          description="Premium Proffesional grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
           primaryButton={{
             text: "Get Free Quote",
             href: "#contact"
