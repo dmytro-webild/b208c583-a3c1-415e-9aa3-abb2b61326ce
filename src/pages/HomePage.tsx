@@ -281,7 +281,7 @@ export default function HomePage() {
             sendingText="Sending quote request..."
             errorText="Submission failed, please try again"
             labels={{
-              name: "Full Name",
+              name: "FULL NAME & PHONE NUMBER",
               company: "Space Type (Garage/Home)",
               email: "EMAIL",
               message: "Project Details & Sq Footage"
