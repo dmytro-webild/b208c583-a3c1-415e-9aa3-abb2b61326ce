@@ -142,7 +142,7 @@ export default function HomePage() {
             className="bg-background/50"
             items={[
               {
-                value: "1,200+",
+                value: "500",
                 label: "Projects Completed"
               },
               {
