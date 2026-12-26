@@ -146,7 +146,7 @@ export default function HomePage() {
                 label: "Projects Completed"
               },
               {
-                value: "15",
+                value: "5 years",
                 label: "Years Experience"
               },
               {
