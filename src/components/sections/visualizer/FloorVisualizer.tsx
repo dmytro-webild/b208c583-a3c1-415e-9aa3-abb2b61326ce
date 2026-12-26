@@ -12,6 +12,7 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   Download,
   Move,
+  Palette,
   RefreshCw,
   SlidersHorizontal,
   Sparkles,
@@ -22,6 +23,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import MaskedLineReveal from "@/components/animation/MaskedLineReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import SpectrumColorPicker from "./SpectrumColorPicker";
 import {
   ACCENT_SWATCHES,
   BASE_SWATCHES,
@@ -45,6 +47,8 @@ import {
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type ColorChannel = "base" | "accent" | "blend";
+
 type FloorVisualizerProps = {
   label?: string;
   title?: string;
@@ -62,11 +66,28 @@ type ColorPickerRowProps = {
   label: string;
   value: string;
   swatches: { name: string; hex: string }[];
+  customSwatches: string[];
+  isOpen: boolean;
+  onToggleOpen: () => void;
   onChange: (hex: string) => void;
+  onSaveSwatch: (hex: string) => void;
+  onRemoveSwatch: (hex: string) => void;
 };
 
-const ColorPickerRow = ({ label, value, swatches, onChange }: ColorPickerRowProps) => {
+const ColorPickerRow = ({
+  label,
+  value,
+  swatches,
+  customSwatches,
+  isOpen,
+  onToggleOpen,
+  onChange,
+  onSaveSwatch,
+  onRemoveSwatch,
+}: ColorPickerRowProps) => {
   const [draft, setDraft] = useState(value.toUpperCase());
+  const normalized = normalizeHex(value);
+  const isSaved = customSwatches.some((hex) => hex.toLowerCase() === normalized);
 
   useEffect(() => {
     setDraft(value.toUpperCase());
@@ -85,25 +106,38 @@ const ColorPickerRow = ({ label, value, swatches, onChange }: ColorPickerRowProp
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
           {label}
         </span>
         <div className="flex items-center gap-2">
-          <label className="relative flex size-6 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-input">
+          <button
+            type="button"
+            onClick={onToggleOpen}
+            aria-expanded={isOpen}
+            aria-label={`${isOpen ? "Close" : "Open"} full spectrum color picker for ${label.toLowerCase()}`}
+            className={cn(
+              "inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2 py-0.5 font-[family-name:var(--font-label)] text-[0.7rem] uppercase transition-colors",
+              isOpen
+                ? "border-accent bg-accent/15 text-foreground"
+                : "border-input bg-background/50 text-foreground hover:border-accent"
+            )}
+          >
             <span
-              className="absolute inset-0"
-              style={{ backgroundColor: value }}
+              className="flex size-4 shrink-0 items-center justify-center rounded-full p-[1.5px]"
+              style={{
+                background:
+                  "conic-gradient(from 0deg, #ff3b30, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30)",
+              }}
               aria-hidden="true"
-            />
-            <input
-              type="color"
-              value={value}
-              onChange={(e) => onChange(e.target.value.toLowerCase())}
-              aria-label={`Pick ${label.toLowerCase()}`}
-              className="absolute inset-0 size-full cursor-pointer opacity-0"
-            />
-          </label>
+            >
+              <span
+                className="size-full rounded-full border border-black/30"
+                style={{ backgroundColor: normalized }}
+              />
+            </span>
+            <span>{isOpen ? "Done" : "Any Color"}</span>
+          </button>
           <input
             type="text"
             value={draft}
@@ -112,13 +146,24 @@ const ColorPickerRow = ({ label, value, swatches, onChange }: ColorPickerRowProp
             maxLength={7}
             spellCheck={false}
             aria-label={`${label} hex code`}
-            className="w-[5.25rem] border-b border-input bg-transparent py-0.5 text-right font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-foreground outline-none transition-colors focus:border-accent"
+            className="w-[4.75rem] border-b border-input bg-transparent py-0.5 text-right font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-foreground outline-none transition-colors focus:border-accent"
           />
         </div>
       </div>
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label={`${label} presets`}>
+
+      {isOpen && (
+        <SpectrumColorPicker
+          label={label}
+          value={normalized}
+          onChange={onChange}
+          onSaveSwatch={onSaveSwatch}
+          isSaved={isSaved}
+        />
+      )}
+
+      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={`${label} presets`}>
         {swatches.map((swatch) => {
-          const active = swatch.hex.toLowerCase() === value.toLowerCase();
+          const active = swatch.hex.toLowerCase() === normalized;
           return (
             <button
               key={swatch.hex}
@@ -137,7 +182,58 @@ const ColorPickerRow = ({ label, value, swatches, onChange }: ColorPickerRowProp
             />
           );
         })}
+        <button
+          type="button"
+          onClick={onToggleOpen}
+          title="Pick any custom color"
+          aria-label={`Choose any custom color for ${label.toLowerCase()}`}
+          className={cn(
+            "flex size-6 cursor-pointer items-center justify-center rounded-full border transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+            isOpen ? "scale-110 border-accent ring-2 ring-accent ring-offset-2 ring-offset-card" : "border-white/30"
+          )}
+          style={{
+            background:
+              "conic-gradient(from 0deg, #ff3b30, #ffcc00, #34c759, #00c7be, #007aff, #af52de, #ff2d55, #ff3b30)",
+          }}
+        >
+          <span className="size-2.5 rounded-full border border-black/30" style={{ backgroundColor: normalized }} aria-hidden="true" />
+        </button>
       </div>
+
+      {customSwatches.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={`Saved custom colors for ${label.toLowerCase()}`}>
+          <span className="mr-0.5 font-[family-name:var(--font-label)] text-[0.65rem] uppercase text-muted-foreground">
+            Saved:
+          </span>
+          {customSwatches.map((hex) => {
+            const active = hex.toLowerCase() === normalized;
+            return (
+              <div key={hex} className="group/swatch relative">
+                <button
+                  type="button"
+                  onClick={() => onChange(hex)}
+                  title={hex.toUpperCase()}
+                  aria-label={`Use saved color ${hex.toUpperCase()}`}
+                  aria-pressed={active}
+                  className={cn(
+                    "size-5 cursor-pointer rounded-full border transition-transform hover:scale-110 focus-visible:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-card",
+                    active ? "scale-110 border-accent ring-2 ring-accent" : "border-white/25"
+                  )}
+                  style={{ backgroundColor: hex }}
+                />
+                <button
+                  type="button"
+                  onClick={() => onRemoveSwatch(hex)}
+                  aria-label={`Remove saved color ${hex.toUpperCase()}`}
+                  className="absolute -right-1 -top-1 flex size-3.5 cursor-pointer items-center justify-center rounded-full border border-border bg-deep text-foreground opacity-0 transition-opacity hover:border-accent hover:text-accent group-hover/swatch:opacity-100 focus-visible:opacity-100"
+                >
+                  <X className="size-2" aria-hidden="true" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
@@ -167,6 +263,8 @@ const FloorVisualizer = ({
   const [baseColor, setBaseColor] = useState<string>("#2f3540");
   const [accentColor, setAccentColor] = useState<string>("#c7cdd6");
   const [blendColor, setBlendColor] = useState<string>("#14161a");
+  const [activePicker, setActivePicker] = useState<ColorChannel | null>("base");
+  const [customSwatches, setCustomSwatches] = useState<string[]>([]);
   const [intensity, setIntensity] = useState<number>(82);
   const [gloss, setGloss] = useState<number>(78);
   const [coverage, setCoverage] = useState<number>(62);
@@ -182,6 +280,22 @@ const FloorVisualizer = ({
   const [draggingSplit, setDraggingSplit] = useState<boolean>(false);
 
   const [actionStatus, setActionStatus] = useState<string>("");
+
+  const handleTogglePicker = (channel: ColorChannel) => {
+    setActivePicker((prev) => (prev === channel ? null : channel));
+  };
+
+  const handleSaveSwatch = (hex: string) => {
+    const norm = normalizeHex(hex);
+    setCustomSwatches((prev) =>
+      prev.some((item) => item.toLowerCase() === norm) ? prev : [...prev, norm].slice(-12)
+    );
+  };
+
+  const handleRemoveSwatch = (hex: string) => {
+    const norm = normalizeHex(hex);
+    setCustomSwatches((prev) => prev.filter((item) => item.toLowerCase() !== norm));
+  };
 
   const activeSample = useMemo(
     () => SAMPLE_SPACES.find((s) => s.id === sampleId) ?? SAMPLE_SPACES[0],
@@ -205,14 +319,17 @@ const FloorVisualizer = ({
   useEffect(() => {
     const canvas = textureCanvasRef.current;
     if (!canvas) return;
-    renderEpoxyTexture(canvas, {
-      finish,
-      baseColor,
-      accentColor,
-      blendColor,
-      coverage,
-      seed,
+    const frameId = window.requestAnimationFrame(() => {
+      renderEpoxyTexture(canvas, {
+        finish,
+        baseColor,
+        accentColor,
+        blendColor,
+        coverage,
+        seed,
+      });
     });
+    return () => window.cancelAnimationFrame(frameId);
   }, [finish, baseColor, accentColor, blendColor, coverage, seed]);
 
   const baseLum = hexLuminance(baseColor);
@@ -925,18 +1042,39 @@ const FloorVisualizer = ({
 
             {/* Step 3: Color preferences */}
             <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Palette className="size-4 text-accent" aria-hidden="true" />
+                  <h3 className="text-[length:var(--text-body)] font-medium leading-[1.2] text-foreground [font-family:var(--font-body)]">
+                    Color Preferences
+                  </h3>
+                </div>
+                <span className="font-[family-name:var(--font-label)] text-[0.7rem] uppercase text-accent">
+                  Full Spectrum
+                </span>
+              </div>
               <ColorPickerRow
                 label="Base Coat Color"
                 value={baseColor}
                 swatches={BASE_SWATCHES}
+                customSwatches={customSwatches}
+                isOpen={activePicker === "base"}
+                onToggleOpen={() => handleTogglePicker("base")}
                 onChange={setBaseColor}
+                onSaveSwatch={handleSaveSwatch}
+                onRemoveSwatch={handleRemoveSwatch}
               />
               {finish !== "solid" && (
                 <ColorPickerRow
                   label={finish === "metallic" ? "Metallic Swirl Color" : "Primary Flake / Grain Color"}
                   value={accentColor}
                   swatches={ACCENT_SWATCHES}
+                  customSwatches={customSwatches}
+                  isOpen={activePicker === "accent"}
+                  onToggleOpen={() => handleTogglePicker("accent")}
                   onChange={setAccentColor}
+                  onSaveSwatch={handleSaveSwatch}
+                  onRemoveSwatch={handleRemoveSwatch}
                 />
               )}
               {(finish === "flake" || finish === "quartz" || finish === "metallic") && (
@@ -944,7 +1082,12 @@ const FloorVisualizer = ({
                   label={finish === "metallic" ? "Deep Vein Tone" : "Secondary Blend Color"}
                   value={blendColor}
                   swatches={BASE_SWATCHES.slice(0, 6).concat(ACCENT_SWATCHES.slice(0, 2))}
+                  customSwatches={customSwatches}
+                  isOpen={activePicker === "blend"}
+                  onToggleOpen={() => handleTogglePicker("blend")}
                   onChange={setBlendColor}
+                  onSaveSwatch={handleSaveSwatch}
+                  onRemoveSwatch={handleRemoveSwatch}
                 />
               )}
             </div>
