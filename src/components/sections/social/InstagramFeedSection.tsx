@@ -65,7 +65,7 @@ const DEFAULT_POSTS: InstagramPost[] = [
   },
   {
     id: "commercial-bay-coating",
-    caption: "Industrial-grade light grey coating for commercial bays",
+    caption: "Industrial Grade Coatings for commercial buildings",
     imageSrc: "https://img.b2bpic.net/free-photo/modern-empty-room_23-2150528546.jpg",
     imageAlt: "Modern and empty room",
   },
