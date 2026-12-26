@@ -59,7 +59,7 @@ const DEFAULT_POSTS: InstagramPost[] = [
   },
   {
     id: "resin-swirl-detail",
-    caption: "Custom metallic pigment pour in progress",
+    caption: "Custom Metallic Pours",
     imageSrc: "https://img.b2bpic.net/free-photo/top-view-abstract-liquid-pattern_23-2151889883.jpg",
     imageAlt: "Top view over abstract liquid pattern",
   },
