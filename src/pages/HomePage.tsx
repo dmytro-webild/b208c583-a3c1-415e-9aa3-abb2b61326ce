@@ -211,10 +211,10 @@ export default function HomePage() {
             label="Instagram"
             title="Follow Our Latest Floors"
             description="Follow along on Instagram for custom metallic pours, flake garages, and commercial epoxy projects."
-            handle="@ant.terry_"
+            handle="@LibertEpoxy_"
             bio="Liberty Epoxy — Custom metallic, flake & commercial coatings"
             profileUrl="https://www.instagram.com/ant.terry_/"
-            buttonText="Follow @ant.terry_"
+            buttonText="Follow @LibertEpoxy_"
             className="bg-background/55"
           />
         </div>
