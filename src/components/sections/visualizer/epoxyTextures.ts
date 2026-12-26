@@ -185,6 +185,12 @@ export const VISION_PRESETS: VisionPreset[] = [
 ];
 
 export type Rgb = { r: number; g: number; b: number };
+export type Hsv = { h: number; s: number; v: number };
+export type Hsl = { h: number; s: number; l: number };
+
+function clampNum(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
 
 export function normalizeHex(input: string, fallback = "#2f3540"): string {
   const cleaned = input.trim().replace(/^#/, "");
@@ -217,6 +223,148 @@ export function hexToRgb(hex: string): Rgb {
 export function rgbToHex({ r, g, b }: Rgb): string {
   const to = (v: number) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
   return `#${to(r)}${to(g)}${to(b)}`;
+}
+
+export function rgbToHsv({ r, g, b }: Rgb): Hsv {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const d = max - min;
+
+  let h = 0;
+  if (d !== 0) {
+    if (max === rn) {
+      h = ((gn - bn) / d) % 6;
+    } else if (max === gn) {
+      h = (bn - rn) / d + 2;
+    } else {
+      h = (rn - gn) / d + 4;
+    }
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+
+  const s = max === 0 ? 0 : (d / max) * 100;
+  const v = max * 100;
+  return { h, s, v };
+}
+
+export function hsvToRgb({ h, s, v }: Hsv): Rgb {
+  const hn = ((h % 360) + 360) % 360;
+  const sn = clampNum(s, 0, 100) / 100;
+  const vn = clampNum(v, 0, 100) / 100;
+
+  const c = vn * sn;
+  const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+  const m = vn - c;
+
+  let rn = 0;
+  let gn = 0;
+  let bn = 0;
+
+  if (hn < 60) {
+    rn = c; gn = x; bn = 0;
+  } else if (hn < 120) {
+    rn = x; gn = c; bn = 0;
+  } else if (hn < 180) {
+    rn = 0; gn = c; bn = x;
+  } else if (hn < 240) {
+    rn = 0; gn = x; bn = c;
+  } else if (hn < 300) {
+    rn = x; gn = 0; bn = c;
+  } else {
+    rn = c; gn = 0; bn = x;
+  }
+
+  return {
+    r: Math.round((rn + m) * 255),
+    g: Math.round((gn + m) * 255),
+    b: Math.round((bn + m) * 255),
+  };
+}
+
+export function hexToHsv(hex: string): Hsv {
+  return rgbToHsv(hexToRgb(hex));
+}
+
+export function hsvToHex(hsv: Hsv): string {
+  return rgbToHex(hsvToRgb(hsv));
+}
+
+export function rgbToHsl({ r, g, b }: Rgb): Hsl {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const d = max - min;
+  const l = (max + min) / 2;
+
+  let h = 0;
+  let s = 0;
+
+  if (d !== 0) {
+    s = d / (1 - Math.abs(2 * l - 1));
+    if (max === rn) {
+      h = ((gn - bn) / d) % 6;
+    } else if (max === gn) {
+      h = (bn - rn) / d + 2;
+    } else {
+      h = (rn - gn) / d + 4;
+    }
+    h *= 60;
+    if (h < 0) h += 360;
+  }
+
+  return {
+    h: Math.round(h),
+    s: Math.round(s * 100),
+    l: Math.round(l * 100),
+  };
+}
+
+export function hslToRgb({ h, s, l }: Hsl): Rgb {
+  const hn = ((h % 360) + 360) % 360;
+  const sn = clampNum(s, 0, 100) / 100;
+  const ln = clampNum(l, 0, 100) / 100;
+
+  const c = (1 - Math.abs(2 * ln - 1)) * sn;
+  const x = c * (1 - Math.abs(((hn / 60) % 2) - 1));
+  const m = ln - c / 2;
+
+  let rn = 0;
+  let gn = 0;
+  let bn = 0;
+
+  if (hn < 60) {
+    rn = c; gn = x; bn = 0;
+  } else if (hn < 120) {
+    rn = x; gn = c; bn = 0;
+  } else if (hn < 180) {
+    rn = 0; gn = c; bn = x;
+  } else if (hn < 240) {
+    rn = 0; gn = x; bn = c;
+  } else if (hn < 300) {
+    rn = x; gn = 0; bn = c;
+  } else {
+    rn = c; gn = 0; bn = x;
+  }
+
+  return {
+    r: Math.round((rn + m) * 255),
+    g: Math.round((gn + m) * 255),
+    b: Math.round((bn + m) * 255),
+  };
+}
+
+export function hexToHsl(hex: string): Hsl {
+  return rgbToHsl(hexToRgb(hex));
+}
+
+export function hslToHex(hsl: Hsl): string {
+  return rgbToHex(hslToRgb(hsl));
 }
 
 export function shadeHex(hex: string, amount: number): string {
@@ -264,9 +412,17 @@ const COLOR_KEYWORDS: { terms: string[]; hex: string }[] = [
   { terms: ["teal", "turquoise", "aqua", "cyan"], hex: "#2c6d73" },
   { terms: ["emerald", "forest", "dark green", "hunter green", "green"], hex: "#1f473a" },
   { terms: ["sage", "olive", "moss", "mint"], hex: "#6f806a" },
-  { terms: ["burgundy", "maroon", "wine", "crimson", "red"], hex: "#6b2630" },
+  { terms: ["burgundy", "maroon", "wine", "crimson", "oxblood"], hex: "#6b2630" },
+  { terms: ["red", "scarlet", "ruby", "cherry", "firebrick"], hex: "#b83232" },
+  { terms: ["coral", "salmon", "peach", "sunset"], hex: "#e07a5f" },
+  { terms: ["orange", "tangerine", "burnt orange", "rust orange", "apricot"], hex: "#d96b27" },
+  { terms: ["yellow", "lemon", "sunshine", "canary", "mustard"], hex: "#e0b83a" },
+  { terms: ["lime", "chartreuse", "neon green", "acid green"], hex: "#8bc34a" },
+  { terms: ["pink", "blush", "rose", "pastel pink", "bubblegum"], hex: "#e07a9a" },
+  { terms: ["magenta", "fuchsia", "hot pink", "berry"], hex: "#c93b8b" },
+  { terms: ["indigo", "deep violet", "twilight"], hex: "#3f3b8c" },
   { terms: ["plum", "eggplant", "dark purple", "purple", "violet"], hex: "#4a3357" },
-  { terms: ["lavender", "lilac", "orchid"], hex: "#d9b8ea" },
+  { terms: ["lavender", "lilac", "orchid", "periwinkle"], hex: "#d9b8ea" },
 ];
 
 export type ParsedVision = Partial<{
@@ -285,6 +441,53 @@ export function parseFloorVision(rawText: string): ParsedVision {
   const result: ParsedVision = {};
   const matchedColors: { index: number; hex: string; term: string }[] = [];
   const usedRanges: [number, number][] = [];
+
+  // Parse explicit hex codes (#fff or #rrggbb)
+  const hexRegex = /#(?:[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z])/gi;
+  let hexMatch: RegExpExecArray | null;
+  while ((hexMatch = hexRegex.exec(text)) !== null) {
+    const start = hexMatch.index;
+    const end = start + hexMatch[0].length;
+    const norm = normalizeHex(hexMatch[0]);
+    usedRanges.push([start, end]);
+    if (!matchedColors.some((c) => c.hex === norm)) {
+      matchedColors.push({ index: start, hex: norm, term: norm.toUpperCase() });
+    }
+  }
+
+  // Parse explicit rgb(r, g, b) values
+  const rgbRegex = /rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)/gi;
+  let rgbMatch: RegExpExecArray | null;
+  while ((rgbMatch = rgbRegex.exec(text)) !== null) {
+    const start = rgbMatch.index;
+    const end = start + rgbMatch[0].length;
+    const norm = rgbToHex({
+      r: Number(rgbMatch[1]),
+      g: Number(rgbMatch[2]),
+      b: Number(rgbMatch[3]),
+    });
+    usedRanges.push([start, end]);
+    if (!matchedColors.some((c) => c.hex === norm)) {
+      matchedColors.push({ index: start, hex: norm, term: norm.toUpperCase() });
+    }
+  }
+
+  // Parse explicit hsl(h, s%, l%) values
+  const hslRegex = /hsl\(\s*(\d{1,3})\s*,\s*(\d{1,3})%?\s*,\s*(\d{1,3})%?\s*\)/gi;
+  let hslMatch: RegExpExecArray | null;
+  while ((hslMatch = hslRegex.exec(text)) !== null) {
+    const start = hslMatch.index;
+    const end = start + hslMatch[0].length;
+    const norm = hslToHex({
+      h: Number(hslMatch[1]),
+      s: Number(hslMatch[2]),
+      l: Number(hslMatch[3]),
+    });
+    usedRanges.push([start, end]);
+    if (!matchedColors.some((c) => c.hex === norm)) {
+      matchedColors.push({ index: start, hex: norm, term: norm.toUpperCase() });
+    }
+  }
 
   const sortedColors = COLOR_KEYWORDS.flatMap((entry) =>
     entry.terms.map((term) => ({ term, hex: entry.hex }))
