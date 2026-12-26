@@ -53,7 +53,7 @@ export default function HomePage() {
             title="Durable, Stunning Epoxy Flooring Solutions"
             description="Premium Proffesional grade epoxy coatings for residential and commercial spaces. Custom finishes tailored to your style."
             primaryButton={{
-              text: "Get Free Quote",
+              text: "Text 512-545-9134 To Get Free Quote",
               href: "#contact"
             }}
             imageSrc="https://img.b2bpic.net/free-photo/3d-geometric-abstract-background_1048-17495.jpg"
